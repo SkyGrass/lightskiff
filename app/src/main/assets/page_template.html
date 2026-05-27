@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 引入公共库（保持不变） -->
+    <script src="file:///android_asset/shared/mustache.min.js"></script>
+    <script src="file:///android_asset/shared/morphdom.min.js"></script>
+    <title>MiniAppContainer</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      #app-container {
+        height: auto;
+        min-height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app-container"></div>
+
+    <script>
+      // 视图层核心 API —— 从 window.__pageTemplate 获取模板
+      window.MiniAppView = {
+        setData: function (pageId, data) {
+          console.log("[视图层] 收到 setData, pageId=" + pageId, data);
+          try {
+            let renderData = typeof data === "string" ? JSON.parse(data) : data;
+            // 从全局变量获取模板（由 Native 注入）
+            const template = window.__pageTemplate;
+            if (!template) {
+              console.error("[视图层] 模板未注入");
+              return;
+            }
+            const newHtml = Mustache.render(template, renderData);
+            console.log("[视图层] 新HTML长度:", newHtml.length);
+            if (newHtml.length === 0) {
+              console.warn("[视图层] 新HTML为空，请检查模板或数据");
+            }
+            const container = document.getElementById("app-container");
+            if (!container) {
+              console.error("[视图层] 容器不存在");
+              return;
+            }
+            morphdom(
+              container,
+              '<div id="app-container">' + newHtml + "</div>",
+              {
+                childrenOnly: true,
+                onBeforeElUpdated: function (fromEl, toEl) {
+                  // 保留输入框焦点等
+                  return true;
+                },
+              },
+            );
+            console.log("[视图层] 容器innerHTML:", container.innerHTML);
+            console.log(
+              "[视图层] 容器样式:",
+              getComputedStyle(container).display,
+              getComputedStyle(container).visibility,
+            );
+            console.log("[视图层] 容器 clientHeight:", container.clientHeight);
+            console.log("[视图层] 容器 offsetHeight:", container.offsetHeight);
+            console.log("[视图层] 容器 scrollHeight:", container.scrollHeight);
+            console.log(
+              "[视图层] 容器 computed height:",
+              getComputedStyle(container).height,
+            );
+          } catch (e) {
+            console.error("[视图层] 渲染异常:", e);
+          }
+        },
+      };
+
+      // 初始化占位
+      (function () {
+        const container = document.getElementById("app-container");
+        if (container && container.children.length === 0) {
+          container.innerHTML =
+            '<div style="color:#999; padding:20px;">⏳ 等待数据...</div>';
+        }
+      })();
+    </script>
+  </body>
+</html>

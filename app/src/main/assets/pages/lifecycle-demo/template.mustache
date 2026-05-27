@@ -1,0 +1,96 @@
+<div class="page">
+    <div class="status-bar {{isActive ? 'active' : 'inactive'}}">
+        <span class="status-dot"></span>
+        <span>{{isActive ? '页面活跃' : '页面隐藏'}}</span>
+    </div>
+
+    <div class="tab-bar">
+        <button class="tab-btn {{tab === 'lifecycle' ? 'active' : ''}}" data-event="switchTab" data-tab="lifecycle">生命周期</button>
+        <button class="tab-btn {{tab === 'trigger' ? 'active' : ''}}" data-event="switchTab" data-tab="trigger">触发事件</button>
+        <button class="tab-btn {{tab === 'info' ? 'active' : ''}}" data-event="switchTab" data-tab="info">说明</button>
+    </div>
+
+    {{#tab}}
+    {{#equals tab "lifecycle"}}
+    <div class="section">
+        <div class="section-title">📝 生命周期日志 (共 {{counter}} 次)</div>
+        <div class="log-container">
+            {{#logs}}
+            <div class="log-entry">
+                <span class="log-count">#{{count}}</span>
+                <span class="log-time">{{time}}</span>
+                <span class="log-event">{{event}}</span>
+                <span class="log-desc">{{desc}}</span>
+            </div>
+            {{/logs}}
+            {{^logs}}
+            <div class="empty">暂无日志，请操作页面观察生命周期</div>
+            {{/logs}}
+        </div>
+        <button class="btn btn-secondary full-width" data-event="clearLogs">清空日志</button>
+    </div>
+    {{/equals}}
+
+    {{#equals tab "trigger"}}
+    <div class="section">
+        <div class="section-title">🖱️ 触发页面事件</div>
+        <div class="trigger-grid">
+            <button class="btn btn-primary" data-event="triggerScroll">触发滚动</button>
+            <button class="btn btn-success" data-event="triggerBottom">触发触底</button>
+            <button class="btn btn-warning" data-event="navigateToOther">跳转其他页</button>
+            <button class="btn btn-info" data-event="clearLogs">清空日志</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">💡 操作提示</div>
+        <div class="tips">
+            <div class="tip-item">1. 下拉页面可触发 <b>onPullDownRefresh</b></div>
+            <div class="tip-item">2. 滚动到页面底部触发 <b>onReachBottom</b></div>
+            <div class="tip-item">3. 跳转到其他页面会触发 <b>onHide</b></div>
+            <div class="tip-item">4. 返回此页面会触发 <b>onShow</b></div>
+        </div>
+    </div>
+    {{/equals}}
+
+    {{#equals tab "info"}}
+    <div class="section">
+        <div class="section-title">📖 生命周期说明</div>
+        <div class="info-list">
+            <div class="info-item">
+                <div class="info-title">onLoad</div>
+                <div class="info-desc">页面加载时调用，可获取页面参数（如从其他页面跳转时传入的参数）</div>
+            </div>
+            <div class="info-item">
+                <div class="info-title">onShow</div>
+                <div class="info-desc">页面显示时调用，每次进入页面都会触发</div>
+            </div>
+            <div class="info-item">
+                <div class="info-title">onReady</div>
+                <div class="info-desc">页面初次渲染完成时调用</div>
+            </div>
+            <div class="info-item">
+                <div class="info-title">onHide</div>
+                <div class="info-desc">页面隐藏时调用（如跳转到其他页面）</div>
+            </div>
+            <div class="info-item">
+                <div class="info-title">onUnload</div>
+                <div class="info-desc">页面卸载时调用（如使用 redirectTo 跳转）</div>
+            </div>
+            <div class="info-item">
+                <div class="info-title">onPullDownRefresh</div>
+                <div class="info-desc">下拉刷新时调用（需在页面配置中开启）</div>
+            </div>
+            <div class="info-item">
+                <div class="info-title">onReachBottom</div>
+                <div class="info-desc">页面滚动到底部时调用（用于分页加载）</div>
+            </div>
+            <div class="info-item">
+                <div class="info-title">onPageScroll</div>
+                <div class="info-desc">页面滚动时调用，可获取滚动位置</div>
+            </div>
+        </div>
+    </div>
+    {{/equals}}
+    {{/tab}}
+</div>

@@ -1,0 +1,99 @@
+<div class="page">
+    <div class="section">
+        <div class="section-title">👤 基本信息</div>
+        <div class="form-item">
+            <label>用户名</label>
+            <input class="input" placeholder="请输入用户名" value="{{username}}" data-event="onUsernameInput" data-param-key="value" />
+        </div>
+        <div class="form-item">
+            <label>密码</label>
+            <input class="input" type="password" placeholder="请输入密码" value="{{password}}" data-event="onPasswordInput" data-param-key="value" />
+        </div>
+        <div class="form-item">
+            <label>性别</label>
+            <div class="radio-group">
+                <label class="radio-item">
+                    <input type="radio" name="gender" value="1" checked="{{gender === '1'}}" data-event="onGenderChange" />
+                    <span>男</span>
+                </label>
+                <label class="radio-item">
+                    <input type="radio" name="gender" value="0" checked="{{gender === '0'}}" data-event="onGenderChange" />
+                    <span>女</span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">🎯 兴趣爱好</div>
+        <div class="checkbox-group">
+            <label class="checkbox-item">
+                <input type="checkbox" value="coding" data-event="onHobbyChange" />
+                <span>编程</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" value="reading" data-event="onHobbyChange" />
+                <span>阅读</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" value="sports" data-event="onHobbyChange" />
+                <span>运动</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" value="music" data-event="onHobbyChange" />
+                <span>音乐</span>
+            </label>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">🎚️ 滑动条 (当前值: {{sliderValue}})</div>
+        <div class="slider-container">
+            <input type="range" class="slider" min="0" max="100" value="{{sliderValue}}" data-event="onSliderChange" data-param-key="value" />
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">🔘 开关 (当前: {{switchChecked ? '开启' : '关闭'}})</div>
+        <div class="switch-container">
+            <label class="switch">
+                <input type="checkbox" checked="{{switchChecked}}" data-event="onSwitchChange" data-param-key="checked" />
+                <span class="slider-switch"></span>
+            </label>
+            <span>启用通知</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">🔢 步进器 (当前值: {{stepperValue}})</div>
+        <div class="stepper-container">
+            <button class="stepper-btn" data-event="onStepperChange" data-params='{"action":"minus"}'>-</button>
+            <span class="stepper-value">{{stepperValue}}</span>
+            <button class="stepper-btn" data-event="onStepperChange" data-params='{"action":"plus"}'>+</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <label class="agree-row">
+            <input type="checkbox" checked="{{agree}}" data-event="onAgreeChange" data-param-key="checked" />
+            <span>我已阅读并同意《用户协议》和《隐私政策》</span>
+        </label>
+    </div>
+
+    <div class="section btn-section">
+        <button class="btn btn-primary" data-event="submitForm">提交表单</button>
+        <button class="btn btn-secondary" data-event="resetForm">重置</button>
+    </div>
+
+    {{#showResult}}
+    <div class="section result-section">
+        <div class="section-title">📋 提交结果</div>
+        <div class="result-item"><span class="label">用户名:</span> {{result.username}}</div>
+        <div class="result-item"><span class="label">性别:</span> {{result.gender}}</div>
+        <div class="result-item"><span class="label">爱好:</span> {{result.hobby}}</div>
+        <div class="result-item"><span class="label">滑块:</span> {{result.sliderValue}}</div>
+        <div class="result-item"><span class="label">开关:</span> {{result.switchChecked}}</div>
+        <div class="result-item"><span class="label">数量:</span> {{result.stepperValue}}</div>
+    </div>
+    {{/showResult}}
+</div>

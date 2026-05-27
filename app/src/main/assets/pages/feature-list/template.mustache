@@ -1,0 +1,21 @@
+<div class="header">
+    <div class="logo">{{icon}}</div>
+    <div class="title">{{title}}</div>
+    <div class="subtitle">{{subtitle}}</div>
+</div>
+<div class="feature-list">
+    {{#features}}
+    <div class="feature-item" style="border-left-color: {{color}}" data-event="goToPage" data-path="{{path}}">
+        <div class="feature-icon">{{icon}}</div>
+        <div class="feature-info">
+            <div class="feature-name">{{name}}</div>
+            <div class="feature-desc">{{desc}}</div>
+        </div>
+        <div class="feature-arrow">›</div>
+    </div>
+    {{/features}}
+</div>
+<div class="footer">
+    <div>LightSkiff v1.0</div>
+    <div>基于 QuickJS + WebView</div>
+</div>

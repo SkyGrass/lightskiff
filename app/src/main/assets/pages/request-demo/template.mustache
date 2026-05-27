@@ -1,0 +1,53 @@
+<div class="page">
+    <div class="section">
+        <div class="section-title">🌐 发送网络请求</div>
+        <div class="input-group">
+            <input class="input full-width" placeholder="输入请求 URL" value="{{customUrl}}" data-event="onUrlInput" data-param-key="value" />
+        </div>
+        <div class="method-row">
+            <span class="method-badge">{{method}}</span>
+        </div>
+        <button class="btn btn-primary full-width" data-event="sendRequest" disabled="{{isLoading}}">
+            {{#isLoading}}请求中...{{/isLoading}}
+            {{^isLoading}}发送请求{{/isLoading}}
+        </button>
+    </div>
+
+    <div class="section">
+        <div class="section-title">⚡ 快捷示例</div>
+        <div class="preset-grid">
+            <button class="btn btn-small" data-event="usePreset" data-url="https://jsonplaceholder.typicode.com/posts/1" data-method="GET">GET 文章</button>
+            <button class="btn btn-small" data-event="usePreset" data-url="https://jsonplaceholder.typicode.com/users/1" data-method="GET">GET 用户</button>
+            <button class="btn btn-small" data-event="usePreset" data-url="https://jsonplaceholder.typicode.com/posts" data-method="POST">POST 新建</button>
+            <button class="btn btn-small" data-event="usePreset" data-url="https://api.github.com/repos/taobao/taobao-openapi" data-method="GET">GitHub API</button>
+        </div>
+    </div>
+
+    {{#result}}
+    <div class="section">
+        <div class="section-title">✅ 响应结果</div>
+        <pre class="code-block">{{result}}</pre>
+    </div>
+    {{/result}}
+
+    {{#error}}
+    <div class="section">
+        <div class="section-title">❌ 错误信息</div>
+        <div class="error-block">{{error}}</div>
+    </div>
+    {{/error}}
+
+    <div class="section">
+        <div class="section-title">📜 请求历史</div>
+        {{#history}}
+        <div class="history-item">
+            <span class="time">{{time}}</span>
+            <span class="status {{statusClass}}">{{status}}</span>
+            <span class="url">{{url}}</span>
+        </div>
+        {{/history}}
+        {{^history}}
+        <div class="empty">暂无请求记录</div>
+        {{/history}}
+    </div>
+</div>
