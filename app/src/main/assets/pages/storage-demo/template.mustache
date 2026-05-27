@@ -1,0 +1,35 @@
+<div class="page">
+    <div class="section">
+        <div class="section-title">🔑 键值对存储</div>
+        <div class="input-group">
+            <input class="input" placeholder="输入 key" value="{{inputKey}}" data-event="onKeyInput" data-param-key="value" />
+            <input class="input" placeholder="输入 value" value="{{inputValue}}" data-event="onValueInput" data-param-key="value" />
+        </div>
+        <div class="btn-row">
+            <button class="btn btn-primary" data-event="setStorage">保存</button>
+            <button class="btn btn-success" data-event="getStorage">读取</button>
+            <button class="btn btn-warning" data-event="removeStorage">删除</button>
+        </div>
+        <button class="btn btn-danger full-width" data-event="clearStorage">清空全部数据</button>
+    </div>
+
+    <div class="section">
+        <div class="section-title">📋 已存储的数据</div>
+        {{#storageList}}
+        <div class="storage-item">
+            <span class="key">{{key}}</span>
+            <span class="value">{{value}}</span>
+        </div>
+        {{/storageList}}
+        {{^storageList}}
+        <div class="empty">暂无存储数据</div>
+        {{/storageList}}
+    </div>
+
+    <div class="section">
+        <div class="section-title">📝 生命周期日志</div>
+        {{#log}}
+        <div class="log-item">{{.}}</div>
+        {{/log}}
+    </div>
+</div>

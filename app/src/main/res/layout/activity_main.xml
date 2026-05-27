@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- 自定义标题栏容器 -->
+    <LinearLayout
+        android:id="@+id/title_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/colorPrimary"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:visibility="gone">
+
+        <!-- 左侧返回按钮 -->
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="48dp"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_arrow_back"
+            android:scaleType="centerInside"
+            android:visibility="gone"
+            android:contentDescription="返回" />
+
+        <!-- 左侧占位（返回按钮隐藏时显示） -->
+        <View
+            android:id="@+id/placeholder_left"
+            android:layout_width="48dp"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <!-- 居中标题 -->
+        <TextView
+            android:id="@+id/title_text"
+            android:layout_width="0dp"
+            android:layout_height="?attr/actionBarSize"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text=""
+            android:textColor="@android:color/white"
+            android:textSize="18sp"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <!-- 右侧占位（关闭按钮隐藏时显示） -->
+        <View
+            android:id="@+id/placeholder_right"
+            android:layout_width="48dp"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <!-- 右侧关闭按钮 -->
+        <ImageButton
+            android:id="@+id/btn_close"
+            android:layout_width="48dp"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_close_white"
+            android:scaleType="centerInside"
+            android:visibility="gone"
+            android:contentDescription="关闭" />
+
+    </LinearLayout>
+
+    <!-- WebView 容器（保持不变） -->
+    <FrameLayout
+        android:id="@+id/webview_container"
+        android:layout_width="match_parent"
+        android:background="@color/white"
+        android:layout_height="match_parent" />
+
+</LinearLayout>
